@@ -1,0 +1,67 @@
+<!-- <h2>Register</h2>
+
+<form (ngSubmit)="onRegister()">
+  <div>
+    <label>Email</label><br />
+    <input
+      type="email"
+      placeholder="Enter email"
+      [(ngModel)]="email"
+      name="email"
+      required
+    />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Password</label><br />
+    <input
+      type="password"
+      placeholder="Enter password"
+      [(ngModel)]="password"
+      name="password"
+      required
+    />
+  </div>
+
+  <br />
+
+  <button type="submit">Register</button>
+</form>
+
+<p>
+  Already have an account?
+  <a routerLink="/login">Login</a>
+</p> -->
+
+
+<div class="page-container">
+  <div class="card">
+    <h2>Register</h2>
+
+    <form (ngSubmit)="onRegister()">
+
+      <label>Email</label>
+      <input type="email" [(ngModel)]="email" name="email" required />
+
+      <label>Password</label>
+      <input type="password" [(ngModel)]="password" name="password" required />
+
+      <button class="btn-success" type="submit" [disabled]="isLoading">
+        Register
+      </button>
+    </form>
+
+    <p *ngIf="isLoading">Registering...</p>
+
+    <p *ngIf="errorMessage" class="error-text">
+      {{ errorMessage }}
+    </p>
+
+    <p style="text-align:center; margin-top:12px;">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>
